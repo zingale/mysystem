@@ -48,21 +48,21 @@ spchars ()
 }
 
 # Microphysics
-export MICROPHYSICS_HOME=/home/zingale/development/Microphysics
+export MICROPHYSICS_HOME=/home/$USER/development/Microphysics
 
 # initial models
-export INITIAL_MODEL_HOME=/home/zingale/development/initial_models/
+export INITIAL_MODEL_HOME=/home/$USER/development/initial_models/
 
 # AMReX
-if [ -e /home/zingale/development/AMReX/ ]; then
-    export AMREX_HOME=/home/zingale/development/AMReX
+if [ -e /home/$USER/development/AMReX/ ]; then
+    export AMREX_HOME=/home/$USER/development/AMReX
 else
-    export AMREX_HOME=/home/zingale/development/amrex
+    export AMREX_HOME=/home/$USER/development/amrex
 fi
 
 # Castro stuff
-export CASTRO_HOME=/home/zingale/development/Castro
-export WDMERGER_HOME=/home/zingale/development/wdmerger
+export CASTRO_HOME=/home/$USER/development/Castro
+export WDMERGER_HOME=/home/$USER/development/wdmerger
 
 # prompt -- this gets the git branch in the prompt
 # we also use some coloring.  Note that we need to put the 
