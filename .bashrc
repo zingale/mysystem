@@ -17,8 +17,6 @@ alias mv='mv -i'
 
 alias ssh='ssh -Y'
 
-alias ipython='ipython3'
-
 export EDITOR="emacs -nw"
 
 alias screenkill="screen -ls | grep Detached | cut -d. -f1 | awk '{print $1}' | xargs kill"
@@ -44,7 +42,19 @@ run_notebook ()
 
 spchars ()
 {
-    echo αβγδεζηθικλμνξοπρστυφχψω ΓΔΘΛΞΠΣΦΨΩ ∂∇∫≤≥ — ←→ ×✓ ☉ ⁰¹²³⁴⁵⁶⁷⁸⁹⁺⁻
+    echo αβγδεζηθικλμνξοπρστυφχψω ΓΔΘΛΞΠΣΦΨΩ ∂∇∫≤≥ — ←→ ×•✓ ☉ ⁰¹²³⁴⁵⁶⁷⁸⁹⁺⁻ ₀₁₂₃₄₅₆₇₈₉₊₋ ᵢⱼₖ °
+}
+
+mkmovie ()
+{
+    # mkmovie movie.mp4 "*.png"
+    ffmpeg -framerate 15 -f image2 -pattern_type glob -i "$2"  -vcodec mpeg4 -c:v libx264 -crf 20 $1
+}
+
+mkmovie_slow ()
+{
+    # mkmovie movie.mp4 "*.png"
+    ffmpeg -framerate 5 -f image2 -pattern_type glob -i "$2"  -vcodec mpeg4 -c:v libx264 -crf 20 $1
 }
 
 # Microphysics
@@ -123,13 +133,6 @@ fi
 export PATH=~/.local/bin:${PATH}
 
 hostname=`uname -n`
-if [ $hostname == "bender.astro.sunysb.edu" ]; then
-    # PGI
-    # CUDA
-    export CUDA_PATH=/usr/local/cuda-12.1
-    export PATH=$CUDA_PATH/bin:$PATH
-fi
-
 if [ $hostname == "groot.astro.sunysb.edu" ]; then
 
     # CUDA
@@ -143,6 +146,8 @@ fi
 if [ $hostname == "ahsoka.astro.sunysb.edu" ]; then
     # HYPRE
     export HYPRE_DIR=/opt/hypre/
+    source /opt/rh/gcc-toolset-15/enable
+    export PATH=/opt/emacs-30.2/bin/:${PATH}
 fi
 
 
@@ -152,3 +157,30 @@ if [ "`cat /etc/machine-id`" == "cbd4091cb4e449679f543c1f61d6b4cf" ]; then
     alias zoom="QT_DEVICE_PIXEL_RATIO=2 zoom"
 fi
 
+# MESASDK
+if [ -d ~/development/mesasdk ]; then
+    export MESASDK_ROOT=~/development/mesasdk
+    alias setup_mesa="source $MESASDK_ROOT/bin/mesasdk_init.sh"
+fi
+
+# MESA
+if [ -d ~/development/mesa ]; then
+    export MESA_DIR=~/development/mesa
+elif [ -d ~/development/mesa-25.12.1 ]; then
+    export MESA_DIR=~/development/mesa-25.12.1
+elif [ -d ~/development/mesa-26.04.1 ]; then
+    export MESA_DIR=~/development/mesa-26.04.1
+fi
+export PATH=$PATH:$MESA_DIR/scripts/shmesa
+
+# texlive custom install
+
+if [ -d ~/texlive ]; then
+    export PATH=/home/zingale/texlive/2025/bin/x86_64-linux:$PATH
+fi
+
+# NPM
+
+if [ -d ~/.npm-global ]; then
+    export PATH=$PATH:~/.npm-global/bin
+fi

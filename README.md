@@ -1,6 +1,6 @@
 # Fedora Configuration Notes
 
-updated for Fedora 36
+updated for Fedora 43
 
 ## change root password
 
@@ -78,6 +78,15 @@ You can also check that lastlog is not used by doing:
 
 ```
 grep -R "pam_lastlog\.so" /etc/pam.d /etc/authselect -n || echo "OK"
+```
+
+Alternately, this:
+https://discussion.fedoraproject.org/t/gdm-crashes-after-upgrade-to-fedora-43-due-to-authselect-migration/171961
+
+suggests doing:
+
+```
+sudo authselect select local with-silent-lastlog with-fingerprint with-mdns4 --force
 ```
 
 
@@ -999,14 +1008,16 @@ Following: https://orcacore.com/run-automatic-updates-with-dnf-automatic-rhel/
 
 ```
 dnf install dnf-automatic
+cp  /usr/share/dnf5/dnf5-plugins/automatic.conf /etc/dnf/automatic.conf
 ```
 
 edit: `/etc/dnf/automatic.conf` and change:
 
+* `apply_updates` to `yes`
 * `upgrade_type` to `security`
 * `emit_via` to `email`
 
-and update the email settings
+and update the email settings in the ``[email]`` block
 
 then enable:
 
@@ -1019,4 +1030,40 @@ and check:
 ```
 systemctl status dnf-automatic.timer
 systemctl list-timers dnf-*
+```
+
+## MESA
+
+The MESASDK needs `csh`:
+
+```
+dnf install tcsh
+```
+
+
+## Escape key
+
+Zoom globally resets the Esc key.  Check with:
+
+```
+dconf dump / | grep -i -C 3 escape
+```
+
+if it shows:
+
+```
+name='ZMHKey55834574920'
+
+[org/gnome/settings-daemon/plugins/media-keys/custom-keybindings/custom2]
+binding='Escape'
+command='dbus-send --session --dest=com.zoom.HotKeyService --type=method_call /com/zoom/HotKeyListener com.zoom.HotKeyListener.keyPressed int64:65307 string:"Escape"'
+name='ZMHKey65307'
+
+[org/gnome/settings-daemon/plugins/power]
+```
+
+Then Zoom took over.  We can disable with:
+
+```
+gsettings set org.gnome.settings-daemon.plugins.media-keys.custom-keybinding:/org/gnome/settings-daemon/plugins/media-keys/custom-keybindings/custom2/ binding "[]"
 ```
