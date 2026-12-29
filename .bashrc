@@ -17,6 +17,27 @@ alias mv='mv -i'
 
 alias ssh='ssh -Y'
 
+# set the window titlebar when we remote into a machine
+fqdn=$(hostname -f)
+
+case "$fqdn" in
+    *.frontier.olcf.ornl.gov)
+        title_host=frontier
+        ;;
+    *.perlmutter.nersc.gov)
+        title_host=perlmutter
+        ;;
+    *)
+        title_host=${fqdn%%.*}
+        ;;
+esac
+
+set_terminal_title() {
+    printf '\033]0;%s: %s\007' "$title_host" "$PWD"
+}
+
+PROMPT_COMMAND+=(set_terminal_title)
+
 export EDITOR="emacs -nw"
 
 alias screenkill="screen -ls | grep Detached | cut -d. -f1 | awk '{print $1}' | xargs kill"
